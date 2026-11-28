@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152f">
+<title>Our Little Universe</title>
+<style>
+:root{--cream:#fff3e8;--pink:#f6b8cf;--lilac:#c9b8f4;--blue:#a9d7ef;--sage:#b8d2c1;--ink:#27213d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--cream)}
+body{background:#17152f;overflow:hidden}
+#sky{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 20% 20%,#654b83 0,transparent 38%),radial-gradient(ellipse at 80% 70%,#355d83 0,transparent 40%),radial-gradient(ellipse at 55% 45%,#3b2d61 0,transparent 55%),linear-gradient(145deg,#15142d,#302344 55%,#172b46);z-index:-2}
+#sky:before,#sky:after{content:"";position:absolute;inset:-30%;background:radial-gradient(ellipse at 35% 40%,#f5b7d344,transparent 25%),radial-gradient(ellipse at 70% 65%,#a9d7ef33,transparent 30%);filter:blur(28px);animation:drift 18s ease-in-out infinite alternate}
+#sky:after{animation-duration:25s;animation-direction:alternate-reverse;opacity:.7}
+@keyframes drift{to{transform:translate(7%, -5%) scale(1.12)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff7e9;box-shadow:0 0 9px 2px #fff7e988;animation:twinkle 2.8s infinite alternate}
+@keyframes twinkle{to{opacity:.25;transform:scale(.65)}}
+#app{height:100svh;display:flex;align-items:center;justify-content:center;padding:22px}
+.scene{display:none;width:min(900px,100%);max-height:calc(100svh - 44px);overflow:auto;text-align:center;padding:clamp(20px,5vw,52px);border:1px solid #ffffff30;border-radius:28px;background:linear-gradient(135deg,#ffffff12,#ffffff06);box-shadow:0 24px 80px #09081755;backdrop-filter:blur(12px);animation:appear .55s ease}
+.scene.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--blue)}
+h1{font-size:clamp(38px,8vw,76px);font-weight:normal;line-height:1.03;margin:18px 0;color:#fff2ed;text-shadow:0 0 30px #f3b6d855}
+h2{font-size:clamp(29px,5vw,46px);font-weight:normal;margin:10px 0 18px}
+p{font:16px/1.7 Arial,sans-serif;color:#f7eaf2;max-width:650px;margin:12px auto}
+.orbit{width:150px;height:150px;margin:20px auto;border:1px solid #f6c5df99;border-radius:50%;position:relative;box-shadow:0 0 35px #d9b6fa33,inset 0 0 25px #a9d7ef22}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:25px -15px;border:1px solid #b8d8edaa;border-radius:50%;transform:rotate(-28deg)}
+.orbit:after{transform:rotate(55deg);border-color:#f6b8cf99}
+.orbit span{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:#ffe6f0}
+.nav{display:flex;justify-content:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+button,.upload{border:1px solid #ffffff65;background:#f8d7e6;color:#30243e;border-radius:999px;padding:12px 23px;font-weight:bold;letter-spacing:.06em;cursor:pointer;font-size:13px}
+button.secondary{background:#ffffff12;color:#fff1f5}
+button:disabled{opacity:.35;cursor:not-allowed}
+.note{white-space:pre-wrap;background:#fff7ef;color:#40334a;border-radius:18px;padding:22px;text-align:left;font:16px/1.7 Georgia,serif;min-height:140px;box-shadow:0 12px 35px #09081733}
+.editable{outline:1px dashed #ffffff55;outline-offset:5px;cursor:text}
+.hint{font:12px Arial,sans-serif;color:#d9cbe7;margin-top:12px}
+.video-wrap{width:min(600px,100%);margin:20px auto;background:#0e1025;border:1px solid #ffffff30;border-radius:20px;overflow:hidden;min-height:190px;display:grid;place-items:center}
+video{width:100%;max-height:55vh;display:block}
+.video-placeholder{padding:40px 20px;color:#d9d2eb;font:14px Arial,sans-serif}
+.gift-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:22px}
+.cake-area{min-height:260px;display:grid;place-items:center;position:relative}
+.cake{position:relative;width:230px;height:160px;animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.plate{position:absolute;bottom:0;left:5px;width:220px;height:20px;border-radius:50%;background:linear-gradient(#fff4ed,#d9c8dc);box-shadow:0 8px 18px #0004}
+.layer{position:absolute;left:25px;width:180px;height:55px;border-radius:14px 14px 18px 18px;background:linear-gradient(90deg,#e99dbd,#ffe1e9 45%,#dba8d0);box-shadow:inset 0 -8px 0 #b875a5}
+.layer.mid{bottom:37px;left:35px;width:160px;height:55px;background:linear-gradient(90deg,#f7d9c9,#fff1e4 50%,#e9bfd9)}
+.layer.top{bottom:82px;left:48px;width:134px;height:38px;border-radius:16px 16px 10px 10px;background:linear-gradient(90deg,#f4c0d4,#fff0e9,#d9c4f0)}
+.icing{position:absolute;bottom:95px;left:48px;width:134px;height:18px;border-radius:50%;background:#fff0e8}
+.candle{position:absolute;bottom:130px;left:111px;width:9px;height:34px;background:repeating-linear-gradient(45deg,#fff 0 5px,#d89ac1 5px 9px);border-radius:3px}
+.flame{position:absolute;bottom:161px;left:108px;width:15px;height:22px;background:radial-gradient(ellipse at 50% 70%,#fff8b5,#ffb85c 60%,transparent 70%);border-radius:50% 50% 45% 45%;animation:flicker .6s infinite alternate}
+@keyframes flicker{to{transform:rotate(8deg) scale(.85)}}
+.game-area{margin:20px auto;max-width:500px;border:1px solid #ffffff40;border-radius:18px;padding:18px;background:#11152c88}
+#game{height:190px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(#28264d,#243d5b)}
+.heart{position:absolute;font-size:28px;cursor:pointer;user-select:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(220px) rotate(35deg);opacity:.3}}
+#letter{display:none;margin-top:18px}
+.footer{font:11px Arial,sans-serif;color:#d5c8e5;margin-top:20px}
+@media(max-width:650px){.gift-layout{grid-template-columns:1fr}.cake-area{min-height:220px}.scene{padding:22px 17px;border-radius:22px}.nav{margin-top:18px}}
+
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:690px;margin:22px auto}
+.photo-slot{position:relative;display:block;aspect-ratio:4/5;border:1px solid #ffffff65;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#f5c6dc55,#b8d8ed33,#cbb8ef55);cursor:pointer;box-shadow:0 10px 28px #08081744;transition:transform .25s,box-shadow .25s}
+.photo-slot:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 14px 34px #08081766}
+.photo-slot input{position:absolute;width:1px;height:1px;opacity:0}
+.photo-slot img{display:none;width:100%;height:100%;object-fit:cover}
+.photo-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#fff0f6;font:34px Arial,sans-serif;text-shadow:0 2px 12px #302344}
+.photo-placeholder small{font:12px Arial,sans-serif;letter-spacing:.08em}
+@media(max-width:480px){.photo-grid{gap:8px}.photo-slot{border-radius:12px}}
+
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<div id="app">
+<section class="scene active" id="s1">
+<div class="eyebrow">A little world made with care</div>
+<div class="orbit"><span>✦</span></div>
+<h1 id="title">Our Little Universe</h1>
+<p id="intro">Some memories deserve their own little corner of the stars.</p>
+<div class="nav"><button onclick="go(1)">ENTER OUR UNIVERSE ✨</button></div>
+<div class="footer">A tiny story, one page at a time</div>
+</section>
+<section class="scene" id="s2">
+<div class="eyebrow">Chapter one</div><h2 id="videoTitle">A little song for you</h2>
+<p id="videoCaption">A moment I wanted to keep close.</p>
+<div class="video-wrap" id="videoWrap"><div class="video-placeholder">Your video will appear here. Choose a video below to preview it.</div></div>
+<label class="upload" for="videoFile">CHOOSE YOUR VIDEO</label><input id="videoFile" type="file" accept="video/*" hidden>
+<p class="hint">Choose a video from your phone. It previews in this browser; for a public website, add the video file to your repository and update the VIDEO_PATH in this file.</p>
+<div class="nav"><button class="secondary" onclick="go(0)">← BACK</button><button onclick="go(2)">NEXT →</button></div>
+</section>
+<section class="scene" id="s3">
+<div class="eyebrow">Chapter two</div><h2 id="giftTitle">One little surprise</h2>
+<div class="gift-layout">
+<div><div class="note editable" id="giftNote" contenteditable="true">A little note for you…\n\nSome moments are small, but they mean a lot. I hope this brings a little sweetness to your day.</div><div class="hint">Tap the note to edit it.</div></div>
+<div class="cake-area"><div class="cake"><div class="flame"></div><div class="candle"></div><div class="icing"></div><div class="layer top"></div><div class="layer mid"></div><div class="layer"></div><div class="plate"></div></div></div>
+</div>
+<div class="nav"><button class="secondary" onclick="go(1)">← BACK</button><button onclick="go(3)">NEXT →</button></div>
+</section>
+
+<section class="scene" id="s4">
+<div class="eyebrow">A little gallery</div><h2 id="photosTitle">Our little photo album</h2>
+<p id="photosCaption">A few favourite moments, kept together like tiny stars.</p>
+<div class="photo-grid">
+  <label class="photo-slot"><input type="file" accept="image/*" class="photo-input"><span class="photo-placeholder">＋<small>Add a photo</small></span><img alt="Your photo 1"></label>
+  <label class="photo-slot"><input type="file" accept="image/*" class="photo-input"><span class="photo-placeholder">＋<small>Add a photo</small></span><img alt="Your photo 2"></label>
+  <label class="photo-slot"><input type="file" accept="image/*" class="photo-input"><span class="photo-placeholder">＋<small>Add a photo</small></span><img alt="Your photo 3"></label>
+  <label class="photo-slot"><input type="file" accept="image/*" class="photo-input"><span class="photo-placeholder">＋<small>Add a photo</small></span><img alt="Your photo 4"></label>
+  <label class="photo-slot"><input type="file" accept="image/*" class="photo-input"><span class="photo-placeholder">＋<small>Add a photo</small></span><img alt="Your photo 5"></label>
+  <label class="photo-slot"><input type="file" accept="image/*" class="photo-input"><span class="photo-placeholder">＋<small>Add a photo</small></span><img alt="Your photo 6"></label>
+</div>
+<p class="hint">Tap any frame to choose a photo from your phone. These previews are local to your browser until you add the image files to your GitHub repository.</p>
+<div class="nav"><button class="secondary" onclick="go(2)">← BACK</button><button onclick="go(4)">NEXT →</button></div>
+</section>
+
+<section class="scene" id="s5">
+<div class="eyebrow">A little secret</div><h2 id="secretTitle">Catch a few stars of love</h2>
+<p id="gameCaption">Tap 8 falling hearts before the time runs out to open your letter.</p>
+<div class="game-area"><p><span id="score">0</span> / 8 hearts &nbsp; · &nbsp; <span id="timer">25</span>s</p><div id="game"><div class="video-placeholder">Press START, then tap the falling hearts.</div></div><div class="nav"><button id="startGame" onclick="startGame()">START</button></div></div>
+<div id="letter"><h2 id="letterTitle">A letter for you</h2><div class="note editable" id="letterNote" contenteditable="true">Dear you,\n\nThank you for the laughter, the memories, and all the little moments that make life brighter. I hope you always remember how appreciated you are.\n\nWith lots of warmth.</div><div class="hint">Tap the letter to edit it.</div></div>
+<div class="nav"><button class="secondary" onclick="go(3)">← BACK</button><button onclick="go(5)">NEXT →</button></div>
+</section>
+<section class="scene" id="s6">
+<div class="eyebrow">The last page</div><div class="orbit"><span>♡</span></div>
+<h2 id="endingTitle">Until the next little adventure</h2>
+<p id="endingText" class="editable" contenteditable="true">Thank you for being part of my little world. May your days be full of beautiful things.</p>
+<div class="hint">Tap the message to edit it.</div>
+<div class="nav"><button class="secondary" onclick="go(4)">← BACK</button><button onclick="go(0)">READ AGAIN ↺</button></div>
+</section>
+</div>
+<script>
+/* QUICK EDIT: change the words between quotation marks below. */
+const EDIT = {
+  title: "Our Little Universe",
+  intro: "Some memories deserve their own little corner of the stars.",
+  videoTitle: "A little song for you",
+  videoCaption: "A moment I wanted to keep close.",
+  giftTitle: "One little surprise",
+  photosTitle: "Our little photo album",
+  photosCaption: "A few favourite moments, kept together like tiny stars.",
+  secretTitle: "Catch a few stars of love",
+  gameCaption: "Tap 8 falling hearts before the time runs out to open your letter.",
+  letterTitle: "A letter for you",
+  endingTitle: "Until the next little adventure",
+  endingText: "Thank you for being part of my little world. May your days be full of beautiful things."
+};
+/* Optional: after adding a video to the repository, set e.g. "assets/song.mp4" */
+const VIDEO_PATH = "";
+
+const ids = ["title","intro","videoTitle","videoCaption","giftTitle","photosTitle","photosCaption","secretTitle","gameCaption","letterTitle","endingTitle","endingText"];
+ids.forEach(id => { const el=document.getElementById(id); if(el && EDIT[id]!==undefined) el.textContent=EDIT[id]; });
+
+const sky=document.getElementById("sky");
+for(let i=0;i<95;i++){const s=document.createElement("i");s.className="star";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDelay=(Math.random()*3)+"s";s.style.opacity=.35+Math.random()*.65;sky.appendChild(s);}
+let page=0;
+function go(n){page=Math.max(0,Math.min(5,n));document.querySelectorAll(".scene").forEach((el,i)=>el.classList.toggle("active",i===page));}
+const fileInput=document.getElementById("videoFile");
+fileInput.addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);document.getElementById("videoWrap").innerHTML="";const v=document.createElement("video");v.controls=true;v.src=url;document.getElementById("videoWrap").appendChild(v);});
+if(VIDEO_PATH){const v=document.createElement("video");v.controls=true;v.src=VIDEO_PATH;document.getElementById("videoWrap").innerHTML="";document.getElementById("videoWrap").appendChild(v);}
+
+document.querySelectorAll(".photo-input").forEach(input=>{
+  input.addEventListener("change",e=>{
+    const file=e.target.files && e.target.files[0]; if(!file) return;
+    const slot=input.closest(".photo-slot"), img=slot.querySelector("img"), placeholder=slot.querySelector(".photo-placeholder");
+    if(img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+    const url=URL.createObjectURL(file); img.src=url; img.dataset.url=url; img.style.display="block"; placeholder.style.display="none";
+  });
+});
+
+
+// Make page headings and ordinary descriptive copy editable in place.
+// Text edits are saved in this browser so they remain after a refresh on this device.
+document.querySelectorAll(".scene h1, .scene h2, .scene > p, .scene .gift-layout p").forEach((el,i)=>{
+  el.setAttribute("contenteditable","true");
+  el.classList.add("editable");
+  el.dataset.editKey = el.id || ("copy-" + i);
+});
+document.querySelectorAll(".editable[contenteditable='true']").forEach((el,i)=>{
+  const key = "little-universe-edit-" + (el.dataset.editKey || el.id || i);
+  try { const saved = localStorage.getItem(key); if(saved !== null) el.innerHTML = saved; } catch(e) {}
+  el.addEventListener("input",()=>{
+    try { localStorage.setItem(key, el.innerHTML); } catch(e) {}
+  });
+});
+
+let score=0,time=25,interval=null,spawner=null,playing=false;
+function startGame(){clearInterval(interval);clearInterval(spawner);score=0;time=25;playing=true;document.getElementById("score").textContent=score;document.getElementById("timer").textContent=time;document.getElementById("letter").style.display="none";const game=document.getElementById("game");game.innerHTML="";document.getElementById("startGame").textContent="PLAYING…";document.getElementById("startGame").disabled=true;
+spawner=setInterval(()=>{if(!playing)return;const h=document.createElement("span");h.className="heart";h.textContent=["♡","💗","♥"][Math.floor(Math.random()*3)];h.style.left=(4+Math.random()*88)+"%";h.style.top="-8px";h.addEventListener("click",()=>{if(!playing)return;score++;document.getElementById("score").textContent=score;h.remove();if(score>=8)win();});game.appendChild(h);setTimeout(()=>h.remove(),3100);},650);
+interval=setInterval(()=>{time--;document.getElementById("timer").textContent=time;if(time<=0)finish();},1000);}
+function finish(){playing=false;clearInterval(interval);clearInterval(spawner);document.getElementById("startGame").disabled=false;document.getElementById("startGame").textContent="TRY AGAIN";document.getElementById("game").innerHTML='<div class="video-placeholder">Time is up! Press TRY AGAIN for another go.</div>';}
+function win(){playing=false;clearInterval(interval);clearInterval(spawner);document.getElementById("letter").style.display="block";document.getElementById("startGame").disabled=false;document.getElementById("startGame").textContent="PLAY AGAIN";document.getElementById("game").innerHTML='<div class="video-placeholder">You did it! Your letter is unlocked ✨</div>';}
+</script>
+</body>
+</html>
